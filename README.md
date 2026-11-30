@@ -15,7 +15,7 @@
 
 ## 使用和测试
 
-推送到 `main` 触发仅检查。GitHub 计划任务每六小时检查，有新版本且通过验证时送审。手动运行 **Update QingLong for LazyCat** 时，默认勾选 `dry-run`。可填写 `test-tag` 额外运行真实镜像构建与本地升级测试，或者取消 `dry-run` 执行官方发布流程。开发者 PAT 配置在 `lazycat-adapter` 组织的 Actions Secret `LZC_API_TOKEN`，并授权给本仓库。
+推送到 `main` 触发仅检查。GitHub 计划任务每天北京时间 08:43 检查，有新版本且通过验证时送审。手动运行 **Update QingLong for LazyCat** 时，默认勾选 `dry-run`。可填写 `test-tag` 额外运行真实镜像构建与本地升级测试，或者取消 `dry-run` 执行官方发布流程。开发者 PAT 配置在 `lazycat-adapter` 组织的 Actions Secret `LZC_API_TOKEN`，并授权给本仓库。
 
 ```bash
 python3 -m venv .lazycat-action/venv
