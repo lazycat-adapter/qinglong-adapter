@@ -6,7 +6,7 @@ source:
     revision: df70f0409dc9928bfd1a7cac2f38282c667d4280
     tag: v2.25.0
 fingerprint: sha256:44ff65e743cec50d3c7b9e2806476836b0c74069043824813b26aabf77dbdec9
-status: packaged
+status: submitted
 images:
     - id: gateway
       source_ref: ttl.sh/qinglong-lazycat-44ff65e743ce:24h@sha256:726f12243cefef1bfe1dc87092a6523e2d63e99e8c1da386a826fb4a8102b265
@@ -88,3 +88,17 @@ reviews:
       created_at: 2026-11-18T09:24:58.673Z
       submitted_at: 2026-11-18T09:24:58.802201164Z
       checked_at: 2026-11-19T07:57:10.365519871Z
+    - id: 26815
+      source:
+        kind: git
+        version: 2.25.0
+        ref: refs/tags/v2.25.0
+        revision: df70f0409dc9928bfd1a7cac2f38282c667d4280
+        tag: v2.25.0
+      fingerprint: sha256:44ff65e743cec50d3c7b9e2806476836b0c74069043824813b26aabf77dbdec9
+      application_version: 2.25.0
+      lpk_sha256: 05ead0c0802a76c150f9dc1aa0aa9b99d0388253080fad394dd7ae1b7ef7284e
+      status: waiting
+      created_at: 2026-12-30T08:51:06.405Z
+      submitted_at: 2026-12-30T08:51:06.534722031Z
+      checked_at: 2026-12-30T08:51:06.534722602Z
