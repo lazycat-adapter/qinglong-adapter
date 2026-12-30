@@ -5,12 +5,14 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from urllib.request import Request
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from contract import recipe_hash, validate_manifest, validate_proof
+from registry import CrossOriginSafeRedirectHandler
 
 REV = "a" * 40
 DIGEST = "sha256:" + "b" * 64
@@ -136,6 +138,22 @@ class AdapterContract(unittest.TestCase):
             )
             with self.subTest(fields=fields), self.assertRaises(ValueError):
                 validate_proof(**(args | fields))
+
+    def test_redirect_handler_strips_authorization_cross_origin_only(self):
+        handler = CrossOriginSafeRedirectHandler()
+        req = Request(
+            "https://registry-1.docker.io/v2/whyour/qinglong/blobs/sha256:abc",
+            headers={"Authorization": "Bearer test-token", "Accept": "application/json"},
+        )
+        same_origin = handler.redirect_request(
+            req, None, 302, "Found", {}, "https://registry-1.docker.io/v2/other"
+        )
+        self.assertEqual(same_origin.get_header("Authorization"), "Bearer test-token")
+        cross_origin = handler.redirect_request(
+            req, None, 302, "Found", {}, "https://r2.example.invalid/blob?sig=1"
+        )
+        self.assertIsNone(cross_origin.get_header("Authorization"))
+        self.assertEqual(cross_origin.get_header("Accept"), "application/json")
 
 
 if __name__ == "__main__":

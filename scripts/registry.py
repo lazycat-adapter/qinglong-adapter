@@ -13,8 +13,8 @@ import subprocess
 import tarfile
 import tempfile
 from urllib.error import HTTPError
-from urllib.parse import urlencode
-from urllib.request import Request, urlopen
+from urllib.parse import urlencode, urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 DIGEST = re.compile(r"sha256:[a-f0-9]{64}")
 ACCEPT = ", ".join(
@@ -33,8 +33,29 @@ PROVENANCE_LABELS = {
 }
 
 
+class CrossOriginSafeRedirectHandler(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        redirected = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if redirected is None:
+            return None
+        old = urlsplit(req.full_url)
+        new = urlsplit(newurl)
+        if (old.scheme.lower(), old.netloc.lower()) != (
+            new.scheme.lower(),
+            new.netloc.lower(),
+        ):
+            for mapping in (redirected.headers, redirected.unredirected_hdrs):
+                for name in list(mapping):
+                    if name.lower() == "authorization":
+                        del mapping[name]
+        return redirected
+
+
+OPENER = build_opener(CrossOriginSafeRedirectHandler)
+
+
 def open_url(url, headers=None):
-    return urlopen(
+    return OPENER.open(
         Request(
             url,
             headers={
