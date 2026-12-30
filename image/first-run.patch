@@ -1,8 +1,8 @@
 diff --git a/src/pages/initialization/index.tsx b/src/pages/initialization/index.tsx
-index 1fd9e64..f06d6f4 100644
+index c40608b..2d3a037 100644
 --- a/src/pages/initialization/index.tsx
 +++ b/src/pages/initialization/index.tsx
-@@ -145,14 +145,19 @@ const Initialization = () => {
+@@ -64,14 +64,19 @@ const Initialization = () => {
      {
        title: intl.get('账户设置'),
        content: (
@@ -24,7 +24,7 @@ index 1fd9e64..f06d6f4 100644
            </Form.Item>
            <Form.Item
              label={intl.get('密码')}
-@@ -167,7 +172,10 @@ const Initialization = () => {
+@@ -86,7 +91,10 @@ const Initialization = () => {
              hasFeedback
              style={{ maxWidth: 350 }}
            >
@@ -36,7 +36,7 @@ index 1fd9e64..f06d6f4 100644
            </Form.Item>
            <Form.Item
              name="confirm"
-@@ -191,7 +199,7 @@ const Initialization = () => {
+@@ -110,7 +118,7 @@ const Initialization = () => {
                }),
              ]}
            >
@@ -45,7 +45,7 @@ index 1fd9e64..f06d6f4 100644
            </Form.Item>
            <Button type="primary" htmlType="submit" loading={loading}>
              {intl.get('提交')}
-@@ -216,7 +224,8 @@ const Initialization = () => {
+@@ -135,7 +143,8 @@ const Initialization = () => {
              <Button
                type="primary"
                onClick={() => {
@@ -56,10 +56,10 @@ index 1fd9e64..f06d6f4 100644
              >
                {intl.get('去登录')}
 diff --git a/src/pages/login/index.tsx b/src/pages/login/index.tsx
-index 24ab46a..eec5ba6 100644
+index 63b8c9a..22bf440 100644
 --- a/src/pages/login/index.tsx
 +++ b/src/pages/login/index.tsx
-@@ -192,11 +192,13 @@ const Login = () => {
+@@ -194,11 +194,13 @@ const Login = () => {
                    isDemoEnv ? ': admin' : ''
                  }`}
                  autoFocus
@@ -74,7 +74,7 @@ index 24ab46a..eec5ba6 100644
                />
              </FormItem>
 diff --git a/src/pages/setting/security.tsx b/src/pages/setting/security.tsx
-index 29b92f0..f5e4842 100644
+index 322bc4f..fbf80b0 100644
 --- a/src/pages/setting/security.tsx
 +++ b/src/pages/setting/security.tsx
 @@ -3,7 +3,6 @@ import React, { useEffect, useState } from 'react';
@@ -83,9 +83,9 @@ index 29b92f0..f5e4842 100644
  import config from '@/utils/config';
 -import { history } from '@umijs/max';
  import QRCode from 'qrcode.react';
- import { PageLoading } from '@ant-design/pro-layout';
+ import { PageLoading } from '@ant-design/pro-components/layout';
  import { UploadOutlined, UserOutlined } from '@ant-design/icons';
-@@ -29,7 +28,7 @@ const SecuritySettings = ({ user, userChange }: any) => {
+@@ -28,7 +27,7 @@ const SecuritySettings = ({ user, userChange }: any) => {
        .then(({ code, data }) => {
          if (code === 200) {
            localStorage.removeItem(config.authKey);
@@ -95,10 +95,10 @@ index 29b92f0..f5e4842 100644
        })
        .catch((error: any) => {
 diff --git a/src/utils/http.tsx b/src/utils/http.tsx
-index 466dc08..52a359f 100644
+index 4286d45..09f84a5 100644
 --- a/src/utils/http.tsx
 +++ b/src/utils/http.tsx
-@@ -52,7 +52,7 @@ const errorHandler = function (
+@@ -56,7 +56,7 @@ const errorHandler = function (
        localStorage.removeItem(config.authKey);
        if (history.location.pathname !== '/login') {
          message.error(intl.get('登录已过期，请重新登录'));
@@ -107,7 +107,7 @@ index 466dc08..52a359f 100644
        }
      } else {
        if (typeof error.config?.onError === 'function') {
-@@ -109,7 +109,7 @@ _request.interceptors.response.use(async (response) => {
+@@ -112,7 +112,7 @@ _request.interceptors.response.use(async (response) => {
    } else if (responseStatus === 401) {
      localStorage.removeItem(config.authKey);
      if (history.location.pathname !== '/login') {
