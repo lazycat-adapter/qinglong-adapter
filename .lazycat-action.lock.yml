@@ -1,58 +1,78 @@
 version: 2
 source:
     kind: git
-    version: 2.24.0
-    ref: refs/tags/v2.24.0
-    revision: f2c2f5e4f8254a8682269c21ee1411ac2189e17e
-    tag: v2.24.0
-fingerprint: sha256:9dc7bd340b116c2c8a95696b717dcb10e76754203b3c06f65096ec973c8a2ffa
-status: submitted
+    version: 2.25.0
+    ref: refs/tags/v2.25.0
+    revision: df70f0409dc9928bfd1a7cac2f38282c667d4280
+    tag: v2.25.0
+fingerprint: sha256:44ff65e743cec50d3c7b9e2806476836b0c74069043824813b26aabf77dbdec9
+status: packaged
 images:
     - id: gateway
-      source_ref: ttl.sh/qinglong-lazycat-9dc7bd340b11:24h@sha256:8cb0f3b1c282bb5cc2e3e88c23d6f802591306d43aad928bca0e16a1598bbc44
-      source_digest: sha256:8cb0f3b1c282bb5cc2e3e88c23d6f802591306d43aad928bca0e16a1598bbc44
-      runtime_ref: registry.lazycat.cloud/peter/qinglong-lazycat-9dc7bd340b11:155d78897b206b0f
+      source_ref: ttl.sh/qinglong-lazycat-44ff65e743ce:24h@sha256:726f12243cefef1bfe1dc87092a6523e2d63e99e8c1da386a826fb4a8102b265
+      source_digest: sha256:726f12243cefef1bfe1dc87092a6523e2d63e99e8c1da386a826fb4a8102b265
+      runtime_ref: registry.lazycat.cloud/peter/qinglong-lazycat-44ff65e743ce:749e0ab89b225714
 application:
     package: cloud.lazycat.app.qinglong
-    version: 2.24.0
-    lpk_sha256: 8f05c1990400ce5c9ff9d9128cc821fbb9d197bc6e9a24ebb7fcd92f60e2f6f7
+    version: 2.25.0
+    lpk_sha256: 05ead0c0802a76c150f9dc1aa0aa9b99d0388253080fad394dd7ae1b7ef7284e
     changelog: |-
-        Upstream 2.24.0
-        # 青龙 2.24.0
+        Upstream 2.25.0
+        本版汇总 [v2.24.0](https://github.com/whyour/qinglong/tree/v2.24.0) 之后的功能与修复，包含各次 2.25.0 候选版的变更。面板和调度服务继续使用 Node.js。
 
-        ## 新增功能
+        ## 获取与升级
 
-        - Node.js 原生部署支持 Python venv 隔离环境。Python 依赖可使用包名、Git URL，以及位于脚本或订阅仓库中的 requirements 文件和 pyproject.toml；拉取订阅不会自动安装仓库声明的依赖。
-        - 新增通知审计日志，便于查看通知发送结果和失败原因。
-        - 提供经过平台校验的升级包，支持在线暂存、离线安装及失败回退。升级过程保留账号、配置、环境变量、任务和脚本等数据。
+        - [Docker Hub](https://hub.docker.com/r/whyour/qinglong) 提供 `whyour/qinglong:2.25.0` 和 `whyour/qinglong:2.25.0-debian`。使用 GHCR 时，在镜像名前加 `ghcr.io/`。
+        - [面板 npm 包](https://www.npmjs.com/package/@whyour/qinglong/v/2.25.0) 和 [11 个平台的升级包](https://github.com/whyour/qinglong/releases/tag/upgrade-v2.25.0) 对应同一个 [面板提交](https://github.com/whyour/qinglong/commit/df70f0409dc9928bfd1a7cac2f38282c667d4280)。
+        - [远程 CLI 0.1.5](https://www.npmjs.com/package/@whyour/qinglong-cli/v/0.1.5) 需要 Node.js 22.12 或更高版本。在管理端运行 `npm install -g @whyour/qinglong-cli@0.1.5`。若本机已有面板内置的 `ql` 命令，请参考[远程 CLI 指南](https://qinglong.online/guide/user-guide/cli)选择入口。
 
-        ## 修复与优化
+        升级前请先[备份完整数据目录](https://qinglong.online/guide/user-guide/maintenance)，保留旧镜像摘要和启动配置。面板内升级会保留原来的 Node.js、Python 和系统环境。需要更换运行时的用户请查阅 [Docker 部署指南](https://qinglong.online/guide/getting-started/installation-guide/docker)。
 
-        - 默认 Alpine 与 Debian 镜像统一使用 Node.js 24；SQLite 依赖升级至 1.1.4。ARM64 升级包使用原生构建环境。
-        - 修复额外调度规则校验、单实例任务运行期间的新触发排队、订阅同步、Python 依赖安装与脚本发现等问题。
-        - 修复系统日志清理时活跃日志文件被移除、页面加载时序和升级流程中的异常情况，并补齐相关中英文提示。
-        - 独立远程 CLI 更新至 0.1.3，最低 Node.js 版本为 22.12.0。
+        ## 面板与编辑器
 
-        ## 镜像与升级提醒
+        - 升级至 Ant Design 6，保留原有导航和远程图标。修复主题切换与重复改色，改善暗色页头、侧栏选中态、悬停提示和移动端设置。
+        - 调整登录表单位置和初始化步骤间距。修复关于页标志变形、头像裁剪和保存、文件列表中短文件名被截断的问题。
+        - 配置、脚本及任务详情中的脚本编辑器可切换自动换行。移动端控件可换行。来回切换布局时保留草稿，保存时正确处理换行和有意清空的文件。
 
-        - `2.24.0` 的 Alpine 镜像支持 amd64、arm/v6、arm/v7、arm64、ppc64le、s390x 和 386；`2.24.0-debian` 支持 amd64、arm64、ppc64le 和 s390x。Debian 暂不提供 arm/v7。
-        - 2.23.0 是 Python 3.10 兼容镜像的最后一个版本；2.24.0 不再更新该变体。需要 Python 3.10 的用户请先评估迁移方案。
-        - 升级前停止任务并备份完整持久化数据目录，记录原镜像摘要和启动配置。升级后检查脚本、依赖、订阅与通知；如需回退，请同时恢复与旧版本匹配的数据备份。
-        - 主 npm 包 `@whyour/qinglong` 与独立远程 CLI 包 `@whyour/qinglong-cli` 均提供 `ql` 命令。在已有面板的主机上安装远程 CLI 时，使用独立 npm prefix 或 `npm exec --package=@whyour/qinglong-cli -- ql ...`，避免覆盖面板内置入口。
+        ## 任务调度与执行
 
-        本版本以 2.23.0 为上一正式版本。开发候选与正式产物均已完成验收。
+        - 预览下一次执行时间，查看触发历史、每日结果、排队状态、启动与退出记录。并发运行时可查看指定实例的日志，单独停止对应实例。
+        - 仪表盘区分内置调度和系统调度，支持查看未触发、触发后跳过、启动未确认的明细与原因。补充准时触发率、等待与启动耗时、队列占用、实际并发额度和容器可用资源。
+        - 手动、定时、重启恢复的任务共享全局并发额度。优先安排可运行的短任务，同时考虑等待时长。保留单实例规则，可设置排队时限、跳过已排队或运行的重复触发，以及重启补跑的回看时长。每条规则只补跑窗口内最近一次错过的执行，默认值 0 表示关闭，最大回看时长为 86400 秒。
+        - 手动运行返回本轮触发 ID、受理状态和原因。改进重复提交处理、并发实例隔离、执行回执、退出码记录和重启后的队列恢复。无法核实的执行结果显示为未知。
+        - 恢复旧定时任务的注册，改进系统和内置调度的规则分配与同步。修复 Alpine 系统定时任务中注释、多行命令、百分号、引号、反斜杠、中文及数字紧邻转义字符时的处理。停用或交给内置调度的规则始终整条注释。
+        - 修复带引号和特殊字符的脚本路径、任务跳转目标校验、路径编码和预加载钩子传参。优化任务启动、日志轮询、执行状态更新、仪表盘、HTTP 鉴权、静态资源和 SQLite 查询。
+        - 修复 npm 安装及外部 `QL_DATA_DIR` 下 TypeScript 任务的 `TS5109` 错误。Shell 和内置 CLI 尊重显式 `TS_NODE_PROJECT`、`TS_NODE_SKIP_PROJECT`、编译选项和脚本项目的 `tsconfig.json`。缺少项目配置时回退到青龙根目录配置。
+        - 订阅同步识别新旧命令格式，保留任务身份和修订号。改进订阅文件的复制、路径检查及删除时对其他订阅共用目录的保护。
 
-        ## 获取正式版本
+        ## 日志、依赖与环境变量
 
-        - Docker 镜像：`whyour/qinglong:2.24.0`（Alpine）或 `whyour/qinglong:2.24.0-debian`（Debian）；[Docker Hub](https://hub.docker.com/r/whyour/qinglong/tags) 与 GHCR 均已发布。
-        - 主 npm 包：`npm install -g @whyour/qinglong@2.24.0`
-        - 独立 CLI：`npm install -g @whyour/qinglong-cli@0.1.3`；参见 [CLI 使用说明](https://github.com/whyour/qinglong/blob/v2.24.0/cli/README.md)。
-        - 平台升级归档与校验数据：[upgrade-v2.24.0](https://github.com/whyour/qinglong/releases/tag/upgrade-v2.24.0)。
+        - 修复含附加定时规则的任务打开日志时白屏的问题。读取时还原以 JSON 文本保存的规则，跳过损坏条目，保留数据库原值。
+        - 修复 HTTP 工作进程退出后任务日志丢失的问题。下载时遇到文件轮转、删除或读取失败会结束本次响应，客户端断开时关闭文件流。脚本和日志目录支持分页，减少读取大日志的内存占用。
+        - 依赖管理直接显示已保存的状态，支持手动异步复查并查看进度，避免重复检查。修复指定版本的 Node.js 普通包、作用域包和 Alpine 系统依赖卸载，保留 Debian 卸载行为。
+        - 旧数据库中异常的环境变量标签会在启动时修复，有效标签保留。允许任务使用 `QL_URL`、`QL_ACCESS_TOKEN`、`QL_CLIENT_ID` 和 `QL_CLIENT_SECRET`，限制其他运行控制变量覆盖解释器、任务路径和钩子。改进 Python 环境变量值的转义。
 
-        ## 来源核验说明
+        ## 通知、应用与文件权限
 
-        已发布的 npm 包 provenance 与镜像源码标签记录原构建提交 `6e26899a235a955713edfb490f6ae538d0baf612`。发布后 `develop`、`master` 和 `v2.24.0` tag 统一指向 `f2c2f5e4f8254a8682269c21ee1411ac2189e17e`；两提交的 Git 文件树 SHA 均为 `b15dd495cc84584f75c647804742463ddd03decb`。已发布的 npm 包与镜像未因此重建或重发。
-packaged_at: 2026-11-18T09:24:32.858343833Z
+        - 面板、QLAPI 及 JavaScript、Python 通知脚本新增 Opush，支持推送密钥或完整地址，可选分组、级别和跳转链接。
+        - Server 酱按 Max、SC3、Turbo 密钥选择对应服务，识别成功响应。拒绝格式错误的专用密钥，避免在错误和日志中输出密钥。
+        - Python 通知增加请求超时和线程等待上限。Alpine 与 Debian 镜像将内置 Python 通知依赖保存在挂载目录外，首次挂载空数据卷也能使用。
+        - 应用新增资源只读权限，保留已有权限含义。限制应用管理授权和系统应用操作，关闭匿名首次通知配置入口。升级后请登录面板配置通知。
+        - 收紧 OpenAPI 对可执行配置、任务钩子、脚本、日志和敏感路径的访问。加强路径大小写、符号链接和目录边界检查。限制配置保存频率、高开销接口及仪表盘趋势查询范围，避免错误响应和日志暴露内部信息。
+
+        ## 配套 CLI 与构建
+
+        配套的远程 CLI 0.1.5 已单独发布，包含 `--allow-http`、`task preview`、`task daily-results` 和 `dependency refresh` 等功能。升级面板不会更新本机的远程 CLI。[CLI 发版提交](https://github.com/whyour/qinglong/commit/ed7395e61f915ae2456ce0611ca2b0ad3cefd8ee) 在面板标签基础上只更新了 CLI 版本号和锁文件，命令实现与 v2.25.0 标签一致。
+
+        - 独立远程 CLI 改进跨平台配置文件处理。远程连接默认使用 HTTPS，可显式以 `--allow-http` 允许指定地址，换地址后需重新确认。补充 API 路径校验和只读权限支持。
+        - 增加触发历史、运行实例、每日统计、调度异常、文件分页和依赖异步复查等操作。使用 `ql task run --wait` 等待本次运行，或使用触发 ID 继续等待、读取对应日志。等待不会重复提交任务。详见 [CLI 说明](https://github.com/whyour/qinglong/blob/v2.25.0/cli/README.md)，其版本独立维护。
+        - 保留 Umi Max，开发与生产构建改用 utoopack，适配 Monaco 资源路径和 gzip 输出。更新 Umi、Pro Components、CodeMirror、SQLite、tar、protobufjs、semver 等依赖，修复 Node.js 24 开发启动与冷启动就绪等待问题，统一构建及镜像使用的 Node.js 版本。修正英文安装指南中的 pnpm 链接。
+        - 强化升级归档的路径、符号链接、PAX 元数据、条目大小和有效载荷校验。改进离线安装脚本工作目录及 npm 包内配置文件的选择。候选发布要求显式指定 RC，补齐安装与升级后实际执行 TypeScript 的检查。
+
+        ## 升级与回退
+
+        升级后检查定时规则、触发及退出记录、脚本与日志、订阅、通知和应用权限。需要回退时，恢复旧版本及与其匹配的备份。
+packaged_at: 2026-12-30T08:50:48.354158831Z
 reviews:
     - id: 23443
       source:
