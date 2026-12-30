@@ -21,7 +21,7 @@ BASELINE = (
 )
 LEGACY_VERSION = "2.17.11"
 SCRIPT_NAME = "lazycat-adapter-fixture.sh"
-SCRIPT = '#!/bin/bash\nprintf "%s\\n" "$QL_ADAPTER_FIXTURE" > /ql/data/scripts/adapter-ran.txt\n'
+SCRIPT = '#!/bin/bash\nprintf "%s\\n" "$ADAPTER_MIGRATION_FIXTURE" > /ql/data/scripts/adapter-ran.txt\n'
 
 
 def require(condition, message):
@@ -204,7 +204,7 @@ def seed(legacy, account, marker):
     legacy.login({"username": "admin", "password": "admin"})
     legacy.api("user", "PUT", account)
     legacy.login(account)
-    legacy.api("envs", "POST", [{"name": "QL_ADAPTER_FIXTURE", "value": marker}])
+    legacy.api("envs", "POST", [{"name": "ADAPTER_MIGRATION_FIXTURE", "value": marker}])
     legacy.api("scripts", "POST", {"filename": SCRIPT_NAME, "content": SCRIPT})
     task = legacy.api(
         "crons",
@@ -235,7 +235,7 @@ def verify_workspace(panel, account, marker, task):
     panel.login(account)
     envs = rows(panel.api("envs"))
     require(
-        any(x["name"] == "QL_ADAPTER_FIXTURE" and x["value"] == marker for x in envs),
+        any(x["name"] == "ADAPTER_MIGRATION_FIXTURE" and x["value"] == marker for x in envs),
         "Legacy environment variable did not survive",
     )
     tasks = rows(panel.api("crons"))
@@ -304,14 +304,14 @@ def exercise(candidate, version):
         with started(old, legacy_default, LEGACY_VERSION) as legacy:
             legacy.login({"username": "admin", "password": "admin"})
             legacy.api(
-                "envs", "POST", [{"name": "QL_ADAPTER_FIXTURE", "value": marker}]
+                "envs", "POST", [{"name": "ADAPTER_MIGRATION_FIXTURE", "value": marker}]
             )
         import_workspace(candidate, migrated_default, legacy_default)
         with started(candidate, migrated_default, version) as upgraded:
             initialize(upgraded)
             require(
                 any(
-                    x["name"] == "QL_ADAPTER_FIXTURE" and x["value"] == marker
+                    x["name"] == "ADAPTER_MIGRATION_FIXTURE" and x["value"] == marker
                     for x in rows(upgraded.api("envs"))
                 ),
                 "Legacy data did not survive replacing the default credentials",
@@ -322,7 +322,7 @@ def exercise(candidate, version):
             initialize(clean)
             require(
                 not any(
-                    x["name"] == "QL_ADAPTER_FIXTURE" for x in rows(clean.api("envs"))
+                    x["name"] == "ADAPTER_MIGRATION_FIXTURE" for x in rows(clean.api("envs"))
                 ),
                 "Fresh instance shares another user's data",
             )
